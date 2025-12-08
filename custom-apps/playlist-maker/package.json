@@ -31,6 +31,7 @@
         "react-range": "^1.10.0",
         "reactflow": "^11.11.3",
         "spcr-whats-new": "^1.0.1",
+        "spicetify-creator": "^1.0.17",
         "tailwindcss": "^4.0.0",
         "use-debounce": "^10.0.4",
         "uuid": "^10.0.0",
