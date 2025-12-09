@@ -1,7 +1,15 @@
 .display-list {
     --row-height: 56px;
+
+    :global(.main-trackList-trackListRowGrid) {
+        grid-template-columns: [index] 16px [first] 6fr [var1] 4fr [var2] 3fr [last] minmax(120px, 1fr) !important;
+    }
 }
 
 .display-list-compact {
     --row-height: 32px;
+
+    :global(.main-trackList-trackListRowGrid) {
+        grid-template-columns: [index] 16px [first] 6fr [var1] 4fr [var2] 3fr [last] minmax(120px, 1fr) !important;
+    }
 }

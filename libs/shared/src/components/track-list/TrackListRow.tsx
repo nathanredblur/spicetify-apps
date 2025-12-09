@@ -194,6 +194,8 @@ export function TrackListRow(props: PropsWithChildren<Props>): JSX.Element {
                                 props.dragHandler.onDragStart(e);
                             }
                         }}
+                        role="row"
+                        aria-rowindex={props.index + 1}
                     >
                         <div
                             className={`main-trackList-trackListRow main-trackList-trackListRowGrid ${
@@ -208,11 +210,13 @@ export function TrackListRow(props: PropsWithChildren<Props>): JSX.Element {
                             style={{
                                 opacity: props.track.isPlayable ? 1 : 0.4,
                             }}
+                            role="presentation"
                         >
                             <div
                                 className="main-trackList-rowSectionIndex"
                                 aria-colindex={1}
                                 tabIndex={-1}
+                                role="gridcell"
                             >
                                 <div className="main-trackList-rowMarker">
                                     {!props.playing ? (
@@ -327,6 +331,7 @@ export function TrackListRow(props: PropsWithChildren<Props>): JSX.Element {
                                             }
                                             aria-colindex={index + 2}
                                             tabIndex={-1}
+                                            role="gridcell"
                                         >
                                             {child}
                                         </div>
@@ -339,6 +344,7 @@ export function TrackListRow(props: PropsWithChildren<Props>): JSX.Element {
                                     Children.count(props.children) + 2
                                 }
                                 tabIndex={-1}
+                                role="gridcell"
                             >
                                 {libraryButton}
 
