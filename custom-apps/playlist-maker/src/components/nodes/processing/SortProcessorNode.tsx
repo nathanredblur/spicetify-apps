@@ -20,6 +20,20 @@ const propertyItems: Item<OrderByData['property']>[] = [
     { value: 'name', label: 'Name' },
     { value: 'source', label: 'Source' },
     { value: 'duration', label: 'Duration' },
+    { value: 'tempo', label: 'Tempo (BPM)' },
+    { value: 'energy', label: 'Energy' },
+    { value: 'danceability', label: 'Danceability' },
+    { value: 'valence', label: 'Valence (Positivity)' },
+    { value: 'acousticness', label: 'Acousticness' },
+    { value: 'instrumentalness', label: 'Instrumentalness' },
+    { value: 'liveness', label: 'Liveness' },
+    { value: 'loudness', label: 'Loudness (dB)' },
+    { value: 'speechiness', label: 'Speechiness' },
+    { value: 'key', label: 'Key' },
+    { value: 'mode', label: 'Mode' },
+    { value: 'duration_ms', label: 'Duration (ms)' },
+    { value: 'time_signature', label: 'Time Signature' },
+    { value: 'releaseDate', label: 'Release Date' },
 ];
 
 const orderItems: Item<OrderByData['order']>[] = [

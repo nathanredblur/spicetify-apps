@@ -84,5 +84,17 @@ Here is a breakdown of the available commands and what they do:
 
 ## Troubleshooting
 
-- If the app doesn't appear, ensure you have run `npm run apply` or `npm run init` at least once.
 - If changes aren't reflecting, check both the compiler terminal and the Spicetify watcher terminal for errors.
+
+## Debugging
+
+To debug the app using Chrome DevTools:
+
+1.  Close Spotify completely.
+2.  Open a terminal and run:
+    ```bash
+    spicetify enable-devtools
+    ```
+3.  Launch Spotify.
+4.  Press `Cmd + Option + I` (macOS) or `Ctrl + Shift + I` (Windows/Linux) to open the DevTools.
+    - You can inspect elements, check the console for errors, and debug network requests.

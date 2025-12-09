@@ -1,3 +1,4 @@
+import { getAlbums, MAX_GET_MULTIPLE_ALBUMS_IDS } from '@shared/api/endpoints/albums/get-albums';
 import { getArtist } from '@shared/api/endpoints/artists/get-artist';
 import {
     getArtists,
@@ -7,6 +8,7 @@ import {
     getTracksAudioFeatures,
     MAX_GET_MULTIPLE_AUDIO_FEATURES_IDS,
 } from '@shared/api/endpoints/tracks/get-tracks-audio-features';
+import type { Album } from '@shared/api/models/album';
 import { type Artist } from '@shared/api/models/artist';
 import type { AudioFeatures } from '@shared/api/models/audio-features';
 import { splitInChunks, uniqueBy } from '@shared/utils/array-utils';
@@ -51,6 +53,41 @@ export async function setAudioFeatures(tracks: WorkflowTrack[]): Promise<void> {
             }
 
             track.audioFeatures = feature;
+        }
+
+        // TODO: Handle 429 error and use Retry-After header
+        await wait(1000 / 50); // 50 requests per second
+    }
+}
+
+export async function setAlbumData(tracks: WorkflowTrack[]): Promise<void> {
+    const filteredTracks = tracks.filter(
+        (track) => !Spicetify.URI.isLocalTrack(track.uri),
+    );
+
+    const chunks = splitInChunks(
+        filteredTracks,
+        MAX_GET_MULTIPLE_ALBUMS_IDS,
+    );
+
+    for (const chunk of chunks) {
+        const chunkResult: (Album | null)[] =
+            await getAlbums({
+                uris: chunk.map((track) => track.album.uri) as [string, ...string[]],
+            });
+
+        for (const track of chunk) {
+            const album = chunkResult.find(
+                (result) => result !== null && result.uri === track.album.uri,
+            );
+
+            if (!album) {
+                continue;
+            }
+
+            track.albumData = {
+                releaseDate: new Date(album.release_date),
+            };
         }
 
         // TODO: Handle 429 error and use Retry-After header

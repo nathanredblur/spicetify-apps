@@ -84,6 +84,31 @@ export function HelpModal(): JSX.Element {
                 You can <Strong>save</Strong> and <Strong>load</Strong>{' '}
                 workflows using the buttons in the top center of the editor.
             </Paragraph>
+
+            <Paragraph>
+                <Strong>Audio Features</Strong>
+                <br />
+                The app supports sorting and visualizing tracks based on their audio features such as:
+                <br />
+                <ul className="list-disc pl-5">
+                    <li><Strong>BPM (Tempo):</Strong> The overall estimated tempo of a track in beats per minute.</li>
+                    <li><Strong>Energy:</Strong> A measure from 0.0 to 1.0 and represents a perceptual measure of intensity and activity.</li>
+                    <li><Strong>Danceability:</Strong> Describes how suitable a track is for dancing based on a combination of musical elements.</li>
+                    <li><Strong>Valence:</Strong> A measure from 0.0 to 1.0 describing the musical positiveness conveyed by a track.</li>
+                    <li><Strong>Acousticness:</Strong> A measure from 0.0 to 1.0 representing the likelihood that the track is acoustic.</li>
+                    <li><Strong>Instrumentalness:</Strong> A measure from 0.0 to 1.0 representing the likelihood that the track contains no vocals.</li>
+                    <li><Strong>Liveness:</Strong> A measure from 0.0 to 1.0 representing the presence of live music.</li>
+                    <li><Strong>Loudness:</Strong> The overall loudness of a track in decibels (dB).</li>
+                    <li><Strong>Speechiness:</Strong> A measure from 0.0 to 1.0 representing the presence of spoken words.</li>
+                    <li><Strong>Key:</Strong> The key the track is in.</li>
+                    <li><Strong>Mode:</Strong> The mode of the track (major or minor).</li>
+                    <li><Strong>Duration:</Strong> The duration of the track in milliseconds.</li>
+                    <li><Strong>Time Signature:</Strong> The time signature of the track.</li>
+                    <li><Strong>Release Date:</Strong> The release date of the track.</li>
+                </ul>
+                <br />
+                For more details, visit the <a href="https://developer.spotify.com/documentation/web-api/reference/get-audio-features" target="_blank" rel="noreferrer" style={{color: 'var(--spice-text)', textDecoration: 'underline'}}>Spotify Audio Features documentation</a>.
+            </Paragraph>
         </div>
     );
 }
