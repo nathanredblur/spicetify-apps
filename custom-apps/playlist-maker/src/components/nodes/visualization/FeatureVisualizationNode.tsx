@@ -7,6 +7,7 @@ import {
 import { getDefaultValueForNodeType } from 'custom-apps/playlist-maker/src/utils/node-utils';
 import React from 'react';
 import { Handle, Position, type NodeProps } from 'reactflow';
+import { Bar, BarChart, Brush, ResponsiveContainer, Tooltip } from 'recharts';
 import { SelectController } from '../../inputs/SelectController';
 import { Node } from '../shared/Node';
 import { NodeContent } from '../shared/NodeContent';
@@ -75,19 +76,69 @@ export function FeatureVisualizationNode(
                     />
                 </NodeField>
 
-                <div className="mt-4 flex h-32 w-full items-end justify-between gap-1 rounded bg-gray-800 p-2">
-                    {props.data.distribution && props.data.distribution.length > 0 ? (
-                        props.data.distribution.map((value, index) => (
-                            <div
-                                key={index}
-                                className="w-full rounded-t bg-green-500 transition-all duration-500"
-                                style={{
-                                    height: `${Math.max(value * 100, 5)}%`, // Min 5% height for visibility
-                                    opacity: 0.6 + value * 0.4,
-                                }}
-                                title={`Bin ${index + 1}: ${(value * 100).toFixed(1)}% relative`}
-                            />
-                        ))
+                <div className="mt-4 flex h-48 w-full items-end justify-between gap-1 rounded bg-gray-800 p-2">
+                    {props.data.distribution &&
+                    props.data.distribution.length > 0 ? (
+                        <>
+                            {/* @ts-expect-error - Recharts React type incompatibility */}
+                            <ResponsiveContainer width="100%" height="100%">
+                                {/* @ts-expect-error - Recharts React type incompatibility */}
+                                <BarChart
+                                    data={props.data.distribution.map(
+                                        (val: number, idx: number) => ({
+                                            name: idx,
+                                            value: val,
+                                        }),
+                                    )}
+                                >
+                                    {/* @ts-expect-error - Recharts React type incompatibility */}
+                                    <Tooltip
+                                        cursor={{
+                                            fill: 'var(--spice-button-disabled)',
+                                            opacity: 0.2,
+                                        }}
+                                        contentStyle={{
+                                            backgroundColor: 'var(--spice-card)',
+                                            border: 'none',
+                                            borderRadius: '4px',
+                                            color: 'var(--spice-text)',
+                                        }}
+                                    />
+                                    {/* @ts-expect-error - Recharts React type incompatibility */}
+                                    <Bar
+                                        dataKey="value"
+                                        fill="var(--spice-button)"
+                                        radius={[2, 2, 0, 0]}
+                                        isAnimationActive={false}
+                                    />
+                                    {/* @ts-expect-error - Recharts React type incompatibility */}
+                                    <Brush
+                                        dataKey="name"
+                                        height={20}
+                                        stroke="var(--spice-subtext)"
+                                        fill="var(--spice-card)"
+                                        onChange={(range: { startIndex?: number; endIndex?: number }) => {
+                                            if (
+                                                range.startIndex !== undefined &&
+                                                range.endIndex !== undefined &&
+                                                props.data.dataRange
+                                            ) {
+                                                const [min, max] = props.data.dataRange;
+                                                const step = (max - min) / 10;
+                                                
+                                                // Map bin index to real value range
+                                                const filterMin = min + (range.startIndex * step);
+                                                const filterMax = min + ((range.endIndex + 1) * step);
+
+                                                updateNodeField({
+                                                    filterRange: [filterMin, filterMax],
+                                                });
+                                            }
+                                        }}
+                                    />
+                                </BarChart>
+                            </ResponsiveContainer>
+                        </>
                     ) : (
                         <div className="flex h-full w-full items-center justify-center">
                             <span className="text-center text-xs text-gray-400">

@@ -22,6 +22,15 @@ export const FeatureVisualizationDataSchema = z
          * Array of values representing the height of each bar (normalized or count).
          */
         distribution: z.array(z.number()).optional(),
+        /**
+         * The min and max values of the feature in the dataset.
+         * Used to map bin indices back to real values.
+         */
+        dataRange: z.tuple([z.number(), z.number()]).optional(),
+        /**
+         * Selected range for filtering [min, max].
+         */
+        filterRange: z.tuple([z.number(), z.number()]).optional(),
     })
     .merge(BaseNodeDataSchema)
     .strict();
@@ -51,7 +60,21 @@ export class FeatureVisualizationProcessor extends NodeProcessor<FeatureVisualiz
 
         this.calculateAndSetDistribution(input);
 
-        // Pass-through node
+        // Filter tracks if range is selected
+        if (this.data.filterRange) {
+            const [min, max] = this.data.filterRange;
+            const feature = this.data.feature;
+            
+            const filteredInput = input.filter((track) => {
+                 if (!track.audioFeatures) return false;
+                 const val = track.audioFeatures[feature];
+                 return val >= min && val <= max;
+            });
+            
+            return Promise.resolve(filteredInput);
+        }
+
+        // Pass-through node if no filter
         return Promise.resolve(input);
     }
 
@@ -104,7 +127,10 @@ export class FeatureVisualizationProcessor extends NodeProcessor<FeatureVisualiz
         const maxBinCount = Math.max(...bins);
         const normalizedBins = maxBinCount > 0 ? bins.map(b => b / maxBinCount) : bins;
 
-        this.updateNodeData(this.currentNodeId, { distribution: normalizedBins });
+        this.updateNodeData(this.currentNodeId, { 
+            distribution: normalizedBins,
+            dataRange: [min, max],
+        });
     }
 
     // Expose updateNodeData since it is protected in base class
