@@ -108,6 +108,7 @@ import {
     type TopTracksData,
     TopTracksSourceProcessor,
 } from '../processors/sources/top-tracks-source-processor';
+import { type FeatureVisualizationData, FeatureVisualizationProcessor } from '../processors/visualization/feature-visualization-processor';
 
 /**
  * Constructs a processor for the specified node type.
@@ -317,6 +318,12 @@ export const nodeProcessorFactory: Record<
         ),
     isSaved: (node: Node<IsSavedData>, incomers) =>
         new IsSavedProcessor(
+            node.id,
+            { source: incomers.map((node) => node.id) },
+            node.data,
+        ),
+    featureVisualization: (node: Node<FeatureVisualizationData>, incomers) =>
+        new FeatureVisualizationProcessor(
             node.id,
             { source: incomers.map((node) => node.id) },
             node.data,

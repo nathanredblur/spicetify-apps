@@ -26,6 +26,7 @@ import { DEFAULT_PLAYLIST_DATA } from '../processors/sources/playlist-tracks-sou
 import { DEFAULT_RADIO_DATA } from '../processors/sources/radio-source-processor';
 import { DEFAULT_RECOMMENDED_PLAYLIST_TRACKS_DATA } from '../processors/sources/recommended-playlist-tracks-source-processor';
 import { DEFAULT_TOP_TRACKS_DATA } from '../processors/sources/top-tracks-source-processor';
+import { DEFAULT_FEATURE_VISUALIZATION_DATA } from '../processors/visualization/feature-visualization-processor';
 
 // Note: undefined is used instead of null so that empty form values will not be persisted in storage.
 export const nodeDefaultValuesFactory: Record<
@@ -71,4 +72,5 @@ export const nodeDefaultValuesFactory: Record<
         ...DEFAULT_RECOMMENDED_PLAYLIST_TRACKS_DATA,
     }),
     isSaved: () => ({ ...DEFAULT_IS_SAVED_DATA }),
+    featureVisualization: () => ({ ...DEFAULT_FEATURE_VISUALIZATION_DATA }),
 };

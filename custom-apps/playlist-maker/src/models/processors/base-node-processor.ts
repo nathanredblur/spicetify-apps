@@ -20,7 +20,7 @@ export const DEFAULT_BASE_NODE_DATA: BaseNodeData = {
 };
 
 export abstract class BaseNodeProcessor<T extends BaseNodeData> {
-    private readonly updateNodeData = useAppStore.getState().updateNodeData;
+    protected readonly updateNodeData = useAppStore.getState().updateNodeData;
 
     /**
      * Creates a new NodeProcessor.

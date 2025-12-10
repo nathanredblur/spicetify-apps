@@ -311,6 +311,11 @@ export function Sidenav(): JSX.Element {
                         nodeType="subset"
                         tooltip="Keep only the specified number of tracks."
                     />
+                    <SidenavItem
+                        label="Feature visualization"
+                        nodeType="featureVisualization"
+                        tooltip="Visualize the audio features of the tracks."
+                    />
                 </ul>
             </div>
 

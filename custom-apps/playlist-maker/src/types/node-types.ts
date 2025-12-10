@@ -37,7 +37,8 @@ type ProcessingNodeType =
     | 'intersection'
     | 'difference'
     | 'substract'
-    | 'subset';
+    | 'subset'
+    | 'featureVisualization';
 
 // Note: keeping 'result' for 'addToResult' for backward compatibility of saved workflows
 export const ResultNodes = ['result', 'addToPlaylist'] as const;

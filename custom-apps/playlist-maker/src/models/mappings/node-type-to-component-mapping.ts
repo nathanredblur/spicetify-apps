@@ -37,6 +37,7 @@ import { SearchAlbumSourceNode } from '../../components/nodes/sources/SearchAlbu
 import { SearchArtistSourceNode } from '../../components/nodes/sources/SearchArtistSourceNode';
 import { SearchPlaylistSourceNode } from '../../components/nodes/sources/SearchPlaylistSourceNode';
 import { TopTracksSourceNode } from '../../components/nodes/sources/TopTracksSourceNode';
+import { FeatureVisualizationNode } from '../../components/nodes/visualization/FeatureVisualizationNode';
 import { type CustomNodeType } from '../../types/node-types';
 
 /**
@@ -83,4 +84,5 @@ export const nodeTypeToComponentMapping: Record<
     isExplicit: IsExplicitNode,
     recommendedPlaylistTracksSource: RecommendedPlaylistTracksSourceNode,
     isSaved: IsSavedNode,
+    featureVisualization: FeatureVisualizationNode,
 };
